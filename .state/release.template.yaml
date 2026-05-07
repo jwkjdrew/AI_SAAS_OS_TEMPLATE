@@ -1,0 +1,97 @@
+---
+# .state/release.yaml — Multi-Stage Deployment Pipeline
+# COPY THIS FILE to release.yaml
+# Last Updated: {{TEMPLATE_DATE}}
+
+project:
+  name: {{PROJECT_NAME}}
+
+deployment_pipeline:
+  local_verification: PENDING
+  ci_verification: PENDING
+  staging_deploy: PENDING
+  staging_smoke: PENDING
+  production_deploy: LOCKED
+  rollback_ready: PENDING
+
+environments:
+  local:
+    status: PENDING
+    verified_date: null
+    verification_steps: []
+
+  staging:
+    status: NOT_DEPLOYED
+    url: "{{STAGING_URL}}"
+    deployed_date: null
+    deployed_commit: null
+    deployed_by: null
+    smoke_status: PENDING
+    smoke_date: null
+    last_verified: null
+    verification_checks: []
+
+  production:
+    status: LOCKED
+    url: "{{PRODUCTION_URL}}"
+    deployed_date: null
+    deployed_commit: null
+    deployed_by: null
+    rolled_back_date: null
+    rolled_back_from: null
+    rolled_back_to: null
+    rollback_date: null
+    last_verified: null
+
+current_release:
+  version: "0.1.0-dev"
+  status: IN_DEVELOPMENT
+  approval_status: PENDING
+  approved_by: null
+  approved_date: null
+  features: []
+  hotfixes: []
+  breaking_changes: []
+
+rollback_plan:
+  documented: false
+  latest_commit_to_revert: null
+  revert_tested: false
+  estimated_rollback_time_minutes: 0
+  rollback_procedures: []
+  post_rollback_checks: []
+
+deployment_checklist:
+  all_gates_pass: false
+  no_blockers: false
+  rollback_plan_ready: false
+  health_checks_defined: false
+  monitoring_alerts_configured: false
+  incident_response_ready: false
+
+smoke_tests:
+  enabled: false
+  tests: []
+  critical_paths:
+    - path: "/"
+      expected_status: 200
+    - path: "/health"
+      expected_status: 200
+
+health_checks:
+  database: null
+  api: null
+  external_services:
+    - name: "{{PAYMENT_PROVIDER}}"
+      status: null
+    - name: "{{MONITORING_PROVIDER}}"
+      status: null
+    - name: "{{DATABASE_PROVIDER}}"
+      status: null
+
+post_deployment:
+  monitoring_enabled: false
+  error_tracking_enabled: false
+  performance_monitoring_enabled: false
+  incident_response_active: false
+  sla_targets: []

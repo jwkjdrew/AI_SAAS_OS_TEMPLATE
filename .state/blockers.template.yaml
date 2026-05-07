@@ -1,0 +1,45 @@
+---
+# .state/blockers.yaml — Active Blocker Tracking
+# COPY THIS FILE to blockers.yaml
+# Last Updated: {{TEMPLATE_DATE}}
+
+project:
+  name: {{PROJECT_NAME}}
+
+blockers:
+  active: []
+
+  # Example (remove this after first session):
+  # - id: "example_blocker_001"
+  #   type: "code"  # code | external | data | environment | unknown
+  #   severity: "SEV1"  # SEV0=down, SEV1=blocks, SEV2=degraded, SEV3=cosmetic
+  #   status: "INVESTIGATING"  # INVESTIGATING | OPEN | RESOLVED
+  #   description: "E2E test timeout on /api/items endpoint"
+  #   timestamp: "2026-05-07T10:00:00Z"
+  #   reproduction: "npm test -- --grep 'add item'"
+  #   root_cause: "POST /api/items not implemented"
+  #   diagnosis_steps:
+  #     - "Checked error logs → 404 on endpoint"
+  #     - "Verified route exists → false"
+  #     - "Found missing handler"
+  #   attempted_fixes:
+  #     - "Created app/api/items/route.ts"
+  #     - "Added POST handler"
+  #     - "Tested: npm test → PASS"
+  #   resolved_at: null
+  #   escalated_to_user: false
+  #   next_action: "Re-run full QA_GATE, confirm all tests pass"
+  #   requires_user_action: false
+
+  resolved: []
+  # Closed/resolved blockers tracked here for reference
+
+escalation_policy:
+  code_blocker_max_attempts: 3
+  code_blocker_timeout_minutes: 20
+  external_blocker_retries: 3
+  external_blocker_wait_minutes: 15
+  unknown_blocker_timeout_minutes: 30
+  escalation_required_after_hours: 2
+  escalation_recipient: "user"
+  escalation_template: "See STOP DZIEN report for details"

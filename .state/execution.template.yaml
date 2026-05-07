@@ -1,0 +1,138 @@
+---
+# .state/execution.yaml — Enterprise Agent Operating System
+# Authoritative execution state — MUST NOT be inferred
+# COPY THIS FILE to execution.yaml and customize for your project
+# Last Updated: {{TEMPLATE_DATE}}
+
+project:
+  name: {{PROJECT_NAME}}
+  track: product_execution
+
+tracks:
+  product_execution:
+    status: IN_PROGRESS
+    current_checklist: E2E_VERIFICATION
+    current_step: 1
+    current_step_name: "Phase 1: Foundation"
+    step_status: IN_PROGRESS
+    next_allowed_step: 1
+    deploy_allowed: false
+    completed_steps: []
+    blocked: false
+    blocker_id: null
+
+    # Step Results (customize for your checklist)
+    step_results:
+      step_1_foundation: PENDING
+      step_2_auth: PENDING
+      step_3_api: PENDING
+      step_4_frontend: PENDING
+      step_5_testing: PENDING
+
+  system_audit:
+    status: WAITING
+    may_modify_product_code: false
+    current_step: null
+    current_audit_type: null
+    completed_steps: []
+
+# Quality Gates (ALL must PASS before deployment)
+gates:
+  build:
+    required: true
+    status: UNKNOWN
+    last_checked: null
+
+  unit_tests:
+    required: true
+    status: UNKNOWN
+    count: "0/0"
+    required_count: "243/244"  # Customize for your project
+    last_checked: null
+
+  e2e:
+    required: true
+    status: UNKNOWN
+    passed: 0
+    total: 0
+    completed_steps: []
+    pending_steps: []
+    rule: "all phases required"
+
+  console_errors:
+    required: true
+    status: UNKNOWN
+    count: 0
+    last_checked: null
+
+  github_actions:
+    required: true
+    status: UNKNOWN
+    last_run: null
+
+  deployment:
+    required: true
+    status: LOCKED
+    reason: "Awaiting initial setup"
+
+deployment:
+  allowed: false
+  reason: "Project initialization required"
+  all_gates_pass: false
+  gates_failing:
+    - build
+    - unit_tests
+    - e2e
+    - console_errors
+    - github_actions
+  rollback_plan_required: true
+  rollback_plan_status: PENDING
+  freeze_mode: disabled
+  freeze_reason: null
+  freeze_activated_at: null
+  freeze_activated_by: null
+
+operational:
+  severity_classification: NONE
+  incident_tracking: INACTIVE
+  incident_count_last_30_days: 0
+  sev0_incidents: 0
+  sev1_incidents: 0
+  sev2_incidents: 0
+  sev3_incidents: 0
+  avg_mttr_minutes: 0
+  production_uptime: "100%"
+  operational_status: INITIALIZING
+
+# Immutable Rules (Rule 0A, 0B, 0C)
+rules:
+  rule_0a_never_infer_state: true
+  rule_0b_read_state_files_first: true
+  rule_0c_refuse_deploy_unless_all_gates_pass: true
+  one_checklist_only: true
+  one_active_step_only: true
+  ready_is_not_pass: true
+
+# Session Info
+session:
+  date: null
+  session_number: 0
+  ritual: null
+  type: null
+  completed_in_session: []
+  platform_completion: 0
+  test_status:
+    build: UNKNOWN
+    unit_tests: "0/0"
+    e2e_tests: "0/0"
+    github_actions: UNKNOWN
+    console_errors: 0
+  tool_health:
+    vercel: UNKNOWN
+    github: UNKNOWN
+    payment_provider: UNKNOWN
+    monitoring: UNKNOWN
+    database: UNKNOWN
+  blockers: []
+  next_allowed_action: null
+  session_duration_minutes: 0
